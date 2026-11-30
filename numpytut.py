@@ -60,3 +60,5 @@ print("Standard deviation",np.std(arr))
 
 # # using tuple to print the actual values 
 # # print(srt[(srt<5)])
+
+print("Nothing updated")
