@@ -1,0 +1,6 @@
+Roll_No,Name,Python,Java,DBMS
+101,Ajay,85,90,80
+102,Rahul,75,80,85
+103,Ravi,90,95,88
+104,Kiran,65,70,75
+105,Arun,80,85,90
