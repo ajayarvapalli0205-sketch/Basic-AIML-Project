@@ -13,11 +13,11 @@ df = pd.DataFrame(data)
 
 # adding a new column
 df['Gender']=['m','m','m','m','f']
-# print(df.columns)
+print(df.columns)
 
 # ? adding rows
 df.loc[df.shape[0]]=['Abhi',19,100,'Warangal','m']
-# print(df.tail(1))
+print(df.tail(1))
 
 #  to add more rows create a new dataframe of that rows and add it to existing one
 new_data=pd.DataFrame({
@@ -28,19 +28,19 @@ new_data=pd.DataFrame({
 })
 df=pd.concat([df,new_data],ignore_index=True)
 
-# print(df)
+print(df)
 # delete -> df.drop('col_name',axis=1,inplace=True), for multiple cols use [clo1,col2]
 # delete rows df.drop(idx,axis=0,inplace=True)
 
 df.drop('Gender',axis=1,inplace=True)
-# print(df.columns)
+print(df.columns)
 # print(len(df))
 df.drop(2,axis=0,inplace=True)
 # print(len(df))
 
 # updating col
 df.loc[df['Marks']<90,'Marks']=92
-# print(df['Marks'])
+print(df['Marks'])
 
 # update cell
 df.loc[0,"Marks"]=1000 #0th row and Marks col
@@ -49,7 +49,7 @@ df.loc[0,"Marks"]=1000 #0th row and Marks col
 # sorting
 df.sort_values(by='Marks',ascending=True,inplace=True) #whole records are arranged in ascendign order based on marks
 #for descending order ascendinf=False
-# print(df)
+print(df)
 
 # sort based on multiple values
 # sort_values(by=['col1',col2],ascendinf=[True,False])
@@ -58,3 +58,19 @@ df.sort_values(by='Marks',ascending=True,inplace=True) #whole records are arrang
 df.rename(columns={'Name':'NAME'},inplace=True)
 print(df.columns)
 
+
+# analysis
+print(df['Marks'].mean())
+print(df['Marks'].median())
+print(df['City'].mode())
+print(df['City'].value_counts()) # frequency of each city
+
+# groupby() is used to group rows based on a particular column and perform 
+# calculations on each group.
+print(df.groupby('City')['Marks'].mean()) #grouped all cities and marks 
+# belongs to that cities and found means of eah city
+
+print(df['Marks'].agg(['mean','median','max','min']))
+
+# converting data frame into csv file 
+df.to_csv("studata.csv",index=False)
