@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 df=pd.read_csv(r"C:\Users\Ajay Kumar\OneDrive\Desktop\30day project\student_performance.csv")
 
-# to find the feilds present in a data set use info() it results fileds and their types
+# to find the feilds present in a data set use info() it results fileds and their data types
 print(df.info())
 
 
